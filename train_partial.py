@@ -118,14 +118,15 @@ def main(
     lr_scheduler: str = "cosine",
     output_directory: Path = Path("runs-v4"),
 ) -> None:
-    batch_size: int = 4
-    gradient_accumulation_steps: int = 8
+    batch_size: int = 32
+    gradient_accumulation_steps: int = 2
     epochs: int = 1
-    learning_rate: float = 2e-4
+    learning_rate: float = 1e-4
     max_token_length: int = 2048
 
+    model_path = "jspaulsen/mimi-lfm2-pt"
     # model_path: Path = Path("qa-runs/zany-snowball-20/checkpoint-3338")  # text-qa
-    model_path: Path = Path("runs-v4/driven-glade-2/checkpoint-124988")
+    # model_path: Path = Path("runs-v4/driven-glade-2/checkpoint-124988")
 
     model = AutoModelForCausalLM.from_pretrained(
         model_path,
